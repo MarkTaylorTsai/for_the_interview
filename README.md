@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# Clock
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+[![CI](https://github.com/MarkTaylorTsai/for_the_interview/actions/workflows/ci.yml/badge.svg)](https://github.com/MarkTaylorTsai/for_the_interview/actions/workflows/ci.yml)
 
-## Available Scripts
+A decorative analog clock built with React and TypeScript, made as an interview exercise. It shows the time with rotating hands and shapes, a digital readout and today's date in large type, and the time can be set by hand. The interesting parts are a clock that can run at a custom time without drifting, an accessible time dialog, and a fixed-size design that scales to any screen.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Analog clock: second, minute and hour hands that move like a real clock (the hour hand advances with the minutes)
+- Decorative parts that turn with the time: a triangle (minutes), a square (seconds) and a ring of drops
+- Digital time (`HH:MM:SS`) and the date (year, month, day)
+- "時間調整" dialog (pencil button): set hours, minutes and seconds with validation, or go back to the real time
+- The custom time keeps running without drifting, and the date follows it past midnight
+- Accessible: the dialog traps focus, closes with Escape or a click outside, returns focus to the button, and makes the clock behind it inert; the clock and the date have screen-reader labels
+- The 1100x700 design scales down to fit small windows and phones
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Screenshots
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+_Add a screenshot of the clock and of the time dialog here._
 
-### `npm test`
+## Tech stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Area      | Tools                                                               |
+| --------- | ------------------------------------------------------------------- |
+| Framework | React 19, TypeScript (strict)                                       |
+| Build     | Vite 8                                                              |
+| Icons     | react-icons                                                         |
+| Testing   | Vitest, React Testing Library, user-event, jsdom, axe-core          |
+| Quality   | ESLint (typescript-eslint, react-hooks, jsx-a11y), Prettier         |
+| CI        | GitHub Actions (format, lint, type check, tests, build), Dependabot |
 
-### `npm run build`
+## Quick start
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Requires Node.js 22 (see `.nvmrc`).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm ci
+npm run dev       # http://localhost:5173
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+There are no environment variables.
 
-### `npm run eject`
+## Scripts
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Script                 | What it does                                |
+| ---------------------- | ------------------------------------------- |
+| `npm run dev`          | Start the dev server                        |
+| `npm run build`        | Type-check, then build to `dist/`           |
+| `npm run preview`      | Serve the production build locally          |
+| `npm run lint`         | ESLint                                      |
+| `npm run typecheck`    | TypeScript (`tsc -b`)                       |
+| `npm test`             | Run the tests once                          |
+| `npm run test:watch`   | Run the tests in watch mode                 |
+| `npm run coverage`     | Tests with a coverage report in `coverage/` |
+| `npm run format`       | Format with Prettier                        |
+| `npm run format:check` | Check formatting (used in CI)               |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## How it works
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- `useClock` stores a custom time as an **offset** from the real clock (`offsetForTime`). Each tick shows `Date.now() + offset`, so the custom clock never drifts and re-renders only when the shown second changes.
+- `getHandPositions` turns a `Date` into dial positions: `hour = (h % 12) + m / 60`, `minute = m + s / 60`. The `style/rotation.ts` helpers turn those into CSS rotations around a shared centre.
+- `useStageScale` and `fitScale` shrink the fixed 1100x700 stage to the window (never enlarging it), so the absolute-positioned drawing stays intact.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Project structure
 
-## Learn More
+```
+index.html                    HTML shell (title, icon, font)
+vite.config.ts                Vite + Vitest config
+src/
+  main.tsx                    Entry point
+  App.tsx                     Stage layout, edit button, dialog state
+  lib/time.ts                 Pure helpers: formatting, hand positions, offsets, validation, scaling
+  components/Clock.tsx        Analog clock and digital time
+  components/DateTime.tsx     Year / month / day display
+  components/TimeDialog.tsx   "時間調整" dialog
+  components/DashedCircle.tsx Ring of water-drop icons
+  hooks/useClock.ts           Ticking clock that can be set to a custom time
+  hooks/useStageScale.ts      Scales the stage to the window
+  style/rotation.ts           Inline styles that position and rotate each part
+  style/icons.ts              react-icons used by the app
+  style/ClockStyling.css      Styles
+  **/*.test.ts(x)             Tests
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Testing
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm test
+npm run coverage
+```
 
-### Code Splitting
+The tests cover the time helpers, the clock hook with fake timers (custom time, no drift, rollover at midnight, reset, cleanup), stage scaling, the clock and date rendering, the dialog (validation, Enter, Escape, backdrop, reset, focus trap) and an end-to-end flow through the app with axe-core accessibility checks.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Deployment
 
-### Analyzing the Bundle Size
+`npm run build` writes a static site to `dist/` that any static host can serve (Netlify, Vercel, GitHub Pages, Cloudflare Pages). For GitHub Pages under a sub-path, set `base: '/for_the_interview/'` in `vite.config.ts`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Contributing and security
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
