@@ -1,19 +1,26 @@
-import moment from 'moment'
+import { getDateParts } from '../lib/time'
 
-export default function DateTime({ datetime }) {
-  const date = moment(datetime)
+interface DateTimeProps {
+  datetime: Date
+}
+
+export default function DateTime({ datetime }: DateTimeProps) {
+  const date = getDateParts(datetime)
 
   return (
     <div id="dateTime">
-      <h1 aria-label={date.format('YYYY 年 M 月 D 日')}>
-        <span id="year">{date.format('YYYY')}</span>
-        <br />
-        <span id="month">
-          {date.format('MM')}
-          <span id="moon">月</span>
+      <h1>
+        <span className="visually-hidden">{date.label}</span>
+        <span aria-hidden="true">
+          <span id="year">{date.year}</span>
+          <br />
+          <span id="month">
+            {date.month}
+            <span id="moon">月</span>
+          </span>
+          <br />
+          <span id="day">{date.day}</span>
         </span>
-        <br />
-        <span id="day">{date.format('DD')}</span>
       </h1>
     </div>
   )

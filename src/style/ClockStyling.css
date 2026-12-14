@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Cookie&display=swap');
+/* The Cookie web font is loaded from index.html. */
 
 body {
   margin: 0;
   font-family: sans-serif;
-  background: #363C2B;
+  background: #363c2b;
   overflow-x: hidden;
 }
 
@@ -27,26 +27,26 @@ body {
 /* ---------- Clock ---------- */
 
 #square {
-  border: 5px solid #91A074;
+  border: 5px solid #91a074;
   border-radius: 10px;
 }
 
 #circle2 {
-  border: 3px solid #91A074;
+  border: 3px solid #91a074;
   border-radius: 50%;
 }
 
 .circle5 {
-  color: #91A074;
+  color: #91a074;
   width: 280px;
   height: 280px;
   border-radius: 50%;
-  border: 5px dotted #91A074;
+  border: 5px dotted #91a074;
 }
 
 .circle5 span {
-  background-color: #91A074;
-  color: #91A074;
+  background-color: #91a074;
+  color: #91a074;
   position: absolute;
 }
 
@@ -54,11 +54,11 @@ body {
   position: absolute;
   left: 339px;
   top: 90px;
-  color: #91A074;
+  color: #91a074;
   width: 280px;
   height: 280px;
   border-radius: 50%;
-  border: 8px dotted #91A074;
+  border: 8px dotted #91a074;
 }
 
 #time {
@@ -67,11 +67,11 @@ body {
   position: absolute;
   right: 170px;
   bottom: 60px;
-  color: #91A074;
+  color: #91a074;
 }
 
 #editIcon {
-  color: #91A074;
+  color: #91a074;
   position: absolute;
   right: 100px;
   bottom: 100px;
@@ -84,7 +84,7 @@ body {
 }
 
 #editIcon:hover {
-  color: #CDD3C1;
+  color: #cdd3c1;
 }
 
 /* ---------- Date ---------- */
@@ -94,7 +94,7 @@ body {
   position: absolute;
   left: 450px;
   top: 100px;
-  color: #91A074;
+  color: #91a074;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -176,7 +176,7 @@ body {
   border-radius: 10px;
   margin: 0;
   padding: 4px;
-  background-color: #CDD3C1;
+  background-color: #cdd3c1;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
@@ -188,7 +188,7 @@ body {
 .dialog-error {
   margin: 10px 0 0;
   font-size: 13px;
-  color: #5c1010;
+  color: #3d0707; /* 5:1 on the dialog background */
 }
 
 .dialog-actions {
@@ -229,6 +229,18 @@ body {
 .icon-button:focus-visible,
 .text-button:focus-visible,
 .input-style:focus-visible {
-  outline: 2px solid #CDD3C1;
+  outline: 2px solid #cdd3c1;
   outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }

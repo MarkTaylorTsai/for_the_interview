@@ -1,46 +1,60 @@
-import React from 'react'
-import { PiTriangleThin } from '../style/Icon'
-import DashedCircle from '../style/circle'
+import { formatTime, getHandPositions } from '../lib/time'
+import { PiTriangleThin } from '../style/icons'
 import {
-  getRotationStyle,
-  getRotationForCircle1,
   getRotationForCircle,
-  getRotationForTriangle,
+  getRotationForCircle1,
   getRotationForSquare,
+  getRotationForTriangle,
+  getRotationStyle,
 } from '../style/rotation'
+import DashedCircle from './DashedCircle'
 
-const pad = (n) => String(n).padStart(2, '0')
+interface ClockProps {
+  datetime: Date
+}
 
-export const formatTime = (date) => `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
-
-const Clock = ({ datetime }) => {
-  const hours = datetime.getHours()
-  const minutes = datetime.getMinutes()
-  const seconds = datetime.getSeconds()
-
+const Clock = ({ datetime }: ClockProps) => {
   // Hands move smoothly: the hour hand also advances with the minutes and the
   // minute hand with the seconds, like a real analog clock.
-  const hourPosition = (hours % 12) + minutes / 60
-  const minutePosition = minutes + seconds / 60
+  const hands = getHandPositions(datetime)
+  const time = formatTime(datetime)
 
   return (
     <div className="clock">
       <div id="circle" aria-hidden="true"></div>
-      <time id="time" dateTime={formatTime(datetime)} aria-live="off">
-        {formatTime(datetime)}
+      <time id="time" dateTime={time}>
+        {time}
       </time>
-      <div role="img" aria-label={`類比時鐘，現在時間 ${formatTime(datetime)}`}>
-        <div className="hand second-hand" style={getRotationStyle(seconds, 60, 170)}></div>
-        <div className="hand minute-hand" style={getRotationStyle(minutePosition, 60, 105)}></div>
-        <div className="hand hour-hand" style={getRotationStyle(hourPosition, 12, 50)}></div>
-        <PiTriangleThin style={getRotationForTriangle(minutePosition, 60, 235)} aria-hidden="true" />
-        <div id="square" style={{ ...getRotationForSquare(seconds, 60, 250), fontSize: '200px' }}></div>
+      <div role="img" aria-label={`類比時鐘，現在時間 ${time}`}>
+        <div
+          className="hand second-hand"
+          data-testid="second-hand"
+          style={getRotationStyle(hands.second, 60, 170)}
+        ></div>
+        <div
+          className="hand minute-hand"
+          data-testid="minute-hand"
+          style={getRotationStyle(hands.minute, 60, 105)}
+        ></div>
+        <div
+          className="hand hour-hand"
+          data-testid="hour-hand"
+          style={getRotationStyle(hands.hour, 12, 50)}
+        ></div>
+        <PiTriangleThin style={getRotationForTriangle(hands.minute, 60, 235)} aria-hidden="true" />
+        <div
+          id="square"
+          style={{ ...getRotationForSquare(hands.second, 60, 250), fontSize: '200px' }}
+        ></div>
         <div className="circle5" style={{ ...getRotationForCircle1(230), fontSize: '15px' }}>
           <span>
             <DashedCircle />
           </span>
         </div>
-        <div id="circle2" style={{ ...getRotationForCircle(hourPosition, 12, 105), fontSize: '350px' }}></div>
+        <div
+          id="circle2"
+          style={{ ...getRotationForCircle(hands.hour, 12, 105), fontSize: '350px' }}
+        ></div>
       </div>
     </div>
   )
