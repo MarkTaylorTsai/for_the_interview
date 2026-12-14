@@ -1,70 +1,38 @@
-# Getting Started with Create React App
+# Clock
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A decorative analog clock built with React (Create React App), made as an interview exercise. It shows the time with rotating hands and shapes, a digital readout, and today's date in large type. The time can be set by hand.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Analog clock: second, minute and hour hands that move like a real clock (the hour hand advances with the minutes)
+- Decorative parts that turn with the time: a triangle (minutes), a square (seconds) and a ring of drops
+- Digital time (`HH:MM:SS`) and the date (year, month, day)
+- "Adjust time" dialog (pencil button): set hours, minutes and seconds, with validation, or go back to the real time; Esc or a click outside closes it
+- The custom time keeps running without drifting, and the date follows it
+- The fixed-size design scales down to fit small windows and phones
 
-### `npm start`
+## Getting started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Requires Node.js 16 or newer.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm start        # dev server on http://localhost:3000
+npm run build    # production build in build/
+```
 
-### `npm test`
+## Project structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/
+  App.js                    Stage layout, edit button, dialog state
+  components/Clock.js       Analog clock and digital time
+  components/DateTime.js    Year / month / day display
+  components/TimeDialog.js  "時間調整" dialog
+  hooks/useClock.js         Ticking clock that can be set to a custom time
+  hooks/useStageScale.js    Scales the 1100x700 stage to the window
+  style/rotation.js         Inline styles that position and rotate each part
+  style/circle.js           Ring of water-drop icons
+  style/Icon.js             react-icons used by the app
+  style/ClockStyling.css    Styles
+```
