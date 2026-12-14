@@ -1,33 +1,30 @@
-@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=Cookie&family=Lato&family=Montserrat:wght@500&family=Open+Sans:wght@300&family=Playfair+Display:wght@500&family=Roboto+Slab:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cookie&display=swap');
 
 body {
+  margin: 0;
   font-family: sans-serif;
   background: #363C2B;
+  overflow-x: hidden;
 }
 
-#editIcon {
-  color: #91A074;
+/* ---------- Stage: fixed-size drawing area, scaled down on small screens ---------- */
+
+.stage-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.stage {
   position: absolute;
-  right: 100px;
-  bottom: 100px;
-  cursor: pointer;
+  top: 0;
+  left: 50%;
+  width: 1100px;
+  height: 700px;
+  transform-origin: top center;
 }
 
-.xmark {
-  position: relative;
-  left: 40%;
-  top: 23px;
-  cursor: pointer;
-}
-
-.tick {
-  position: relative;
-  left: 40%;
-  top: 20px;
-  cursor: pointer;
-  font-size: 20px;
-}
+/* ---------- Clock ---------- */
 
 #square {
   border: 5px solid #91A074;
@@ -39,62 +36,18 @@ body {
   border-radius: 50%;
 }
 
-.circle5 span{
-	background-color: #91A074;
-  color: #91A074;
-  position: absolute;
-}
-#time {
-  font-size: 30px;
-  position: absolute;
-  right: 170px;
-  bottom: 60px;
-  color: #91A074;
-}
-
-#dateTime {
-  font-family: 'Cookie', cursive;
-  position: absolute;
-  left: 450px;
-  top: 100px;
-  color: #91A074;
-  display: flex; 
-  flex-direction: column; 
-  align-items: center; 
-  justify-content: center; 
-  width: 100px;
-  z-index: 1
-}
-
-.label {
-  display: flex;
-  justify-content: center;
-  align-items: center;  
-  margin-top: 60px ;
-}
-
-.input-style {
-  width: 60px; 
-  height: 30px; 
-  font-size: 16px;
-  text-align: left;
-  border: 1px solid #ccc; 
-  border-radius: 10px;
-  margin: 0; 
-  padding: 4px; 
-  background-color: #CDD3C1; 
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1); 
-}
-
 .circle5 {
-  position: relative;
-  top: '325px';
-  left: '500px';
   color: #91A074;
-  width: 280px; 
-  height: 280px; 
-  border-radius: 50%; 
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
   border: 5px dotted #91A074;
+}
+
+.circle5 span {
+  background-color: #91A074;
+  color: #91A074;
+  position: absolute;
 }
 
 #circle {
@@ -102,22 +55,68 @@ body {
   left: 339px;
   top: 90px;
   color: #91A074;
-  width: 280px; 
-  height: 280px; 
-  border-radius: 50%; 
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
   border: 8px dotted #91A074;
+}
+
+#time {
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  position: absolute;
+  right: 170px;
+  bottom: 60px;
+  color: #91A074;
+}
+
+#editIcon {
+  color: #91A074;
+  position: absolute;
+  right: 100px;
+  bottom: 100px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  line-height: 0;
+  border-radius: 6px;
+}
+
+#editIcon:hover {
+  color: #CDD3C1;
+}
+
+/* ---------- Date ---------- */
+
+#dateTime {
+  font-family: 'Cookie', cursive;
+  position: absolute;
+  left: 450px;
+  top: 100px;
+  color: #91A074;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  z-index: 1;
+}
+
+#year,
+#month,
+#day {
+  display: block;
 }
 
 #year {
   margin-bottom: -30px;
   font-size: 1.5em;
-
 }
 
 #month {
   font-size: 1.3em;
   margin-bottom: -60px;
-
 }
 
 #moon {
@@ -126,5 +125,110 @@ body {
 
 #day {
   font-size: 150px;
+}
 
+/* ---------- Time dialog ---------- */
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 16px;
+}
+
+.time-dialog {
+  padding: 20px;
+  background-color: #819064;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 320px;
+  color: #1f2418;
+}
+
+.dialog-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.label label {
+  margin-right: 6px;
+}
+
+.input-style {
+  width: 60px;
+  height: 30px;
+  font-size: 16px;
+  text-align: left;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin: 0;
+  padding: 4px;
+  background-color: #CDD3C1;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.input-style.invalid {
+  border-color: #8b1e1e;
+  box-shadow: 0 0 0 1px #8b1e1e;
+}
+
+.dialog-error {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #5c1010;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.text-button {
+  margin-right: auto;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  color: #1f2418;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  padding: 4px;
+  line-height: 0;
+  color: #1f2418;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#editIcon:focus-visible,
+.icon-button:focus-visible,
+.text-button:focus-visible,
+.input-style:focus-visible {
+  outline: 2px solid #CDD3C1;
+  outline-offset: 2px;
 }

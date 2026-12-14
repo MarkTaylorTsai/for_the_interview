@@ -1,5 +1,5 @@
 import React from 'react';
-import { IoMdWater } from "react-icons/io";
+import { IoMdWater } from './Icon';
 
 const DashedCircle = () => {
   const totalPoints = 12;
@@ -40,7 +40,7 @@ const DashedCircle = () => {
   });
 
   return (
-    <div style={dashedLineStyle}>
+    <div style={dashedLineStyle} aria-hidden="true">
       {dashes}
     </div>
   );

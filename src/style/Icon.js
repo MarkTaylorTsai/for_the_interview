@@ -1,29 +1,6 @@
-import { FaEdit, FaRegCircle } from "react-icons/fa";
-import { FaXmark } from "react-icons/fa6";
-import { PiTriangleThin } from "react-icons/pi";
-import { GiCheckMark } from "react-icons/gi";
-import "./ClockStyling.css"
-
-const Icons = () => {
-    return(
-    <div>
-        <div >
-            <FaEdit />
-        </div>
-        <div >
-            <PiTriangleThin />
-        </div>
-        <div >
-            <FaRegCircle />
-        </div>
-        <div >
-            <GiCheckMark />
-        </div>
-        <div >
-            <FaXmark />
-        </div>
-    </div>
-    )
-}
-
-export { FaEdit, PiTriangleThin, FaRegCircle, FaXmark, GiCheckMark, Icons}
+// Central place for the react-icons used by the clock.
+export { FaEdit } from 'react-icons/fa'
+export { FaXmark } from 'react-icons/fa6'
+export { PiTriangleThin } from 'react-icons/pi'
+export { GiCheckMark } from 'react-icons/gi'
+export { IoMdWater } from 'react-icons/io'
